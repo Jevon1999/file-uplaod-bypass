@@ -1,0 +1,125 @@
+# File Upload Bypass Tool Configuration
+
+# General Settings
+general:
+  timeout: 30
+  max_retries: 3
+  delay_between_requests: 1
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+  verify_ssl: false
+
+# Test Modes
+test_modes:
+  auto:
+    enabled: true
+    test_all_techniques: true
+  manual:
+    enabled: true
+  stealth:
+    enabled: true
+    delay_multiplier: 3
+    random_delay: true
+
+# Detection Settings
+detection:
+  success_indicators:
+    - "successfully uploaded"
+    - "file uploaded"
+    - "upload successful"
+    - "file has been uploaded"
+    - "200 OK"
+  error_indicators:
+    - "not allowed"
+    - "invalid file"
+    - "forbidden"
+    - "blocked"
+    - "403"
+    - "400"
+  path_patterns:
+    - "uploads/"
+    - "/files/"
+    - "/media/"
+    - "/assets/"
+    - "upload/"
+
+# Response Analysis
+response_analysis:
+  check_status_code: true
+  check_response_body: true
+  check_headers: true
+  extract_file_path: true
+  test_execution: true
+
+# Execution Test
+execution_test:
+  enabled: true
+  test_command: "echo bypass_test_success"
+  timeout: 10
+  verify_output: true
+  expected_output: "bypass_test_success"
+
+# Shell Configuration
+shells:
+  basic:
+    enabled: true
+    template: "basic_shell.php"
+  advanced:
+    enabled: true
+    template: "advanced_shell.php"
+  full_featured:
+    enabled: true
+    template: "full_shell.php"
+  obfuscated:
+    enabled: true
+    template: "obfuscated_shell.php"
+
+# Bypass Techniques
+techniques:
+  extension_bypass:
+    enabled: true
+    double_extension: true
+    case_manipulation: true
+    alternative_extensions: true
+    null_byte: true
+    special_characters: true
+    url_encoding: true
+  
+  content_type_bypass:
+    enabled: true
+    spoof_mime: true
+    test_types:
+      - "image/jpeg"
+      - "image/png"
+      - "image/gif"
+      - "application/pdf"
+  
+  magic_bytes_bypass:
+    enabled: true
+    test_headers:
+      - "jpeg"
+      - "png"
+      - "gif"
+      - "pdf"
+  
+  htaccess_injection:
+    enabled: true
+    test_upload: true
+
+# Reporting
+reporting:
+  auto_generate: true
+  formats:
+    - "json"
+    - "html"
+    - "markdown"
+  output_directory: "output"
+  include_screenshots: false
+  include_payloads: true
+  timestamp: true
+
+# Logging
+logging:
+  level: "INFO"
+  file: "output/tool.log"
+  console: true
+  color: true
